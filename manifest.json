@@ -1,0 +1,11 @@
+{
+  "name":"DadoClaro",
+  "short_name":"DadoClaro",
+  "description":"Portal cidadão para transformar dados públicos em informação simples.",
+  "start_url":"./index.html",
+  "display":"standalone",
+  "background_color":"#f5f7fb",
+  "theme_color":"#0b1220",
+  "lang":"pt-BR",
+  "icons":[{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="DadoClaro — portal cidadão para transformar dados públicos em informação simples.">
+  <title>DadoClaro | Transparência que você entende</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio"><span class="brand-mark">D</span><span>DadoClaro</span></a>
+    <nav>
+      <a href="#painel">Painel</a>
+      <a href="#alertas">Alertas</a>
+      <a href="#tradutor">Tradutor</a>
+      <a href="#denuncia">Denúncia</a>
+    </nav>
+    <button id="installBtn" class="btn btn-small hidden">Instalar app</button>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">CONTROLE CIDADÃO • MVP</span>
+        <h1>Entenda para onde vai o dinheiro da sua cidade.</h1>
+        <p>O DadoClaro transforma dados públicos complexos em gráficos, explicações e alertas fáceis de entender.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#painel">Explorar painel</a>
+          <a class="btn btn-ghost" href="#tradutor">Perguntar ao tradutor</a>
+        </div>
+        <p class="notice"><strong>Modo demonstração:</strong> os números desta versão são fictícios e servem para testar a experiência.</p>
+      </div>
+      <div class="hero-card">
+        <div class="mini-label">Índice de transparência</div>
+        <div class="score">78<span>/100</span></div>
+        <div class="progress"><span style="width:78%"></span></div>
+        <div class="score-row"><span>Dados publicados</span><strong>Bom</strong></div>
+        <div class="score-row"><span>Atualização</span><strong>Regular</strong></div>
+        <div class="score-row"><span>Acessibilidade</span><strong>Boa</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div><span class="eyebrow">VISÃO GERAL</span><h2>O dinheiro público em uma tela</h2></div>
+        <select id="citySelect" aria-label="Selecionar município">
+          <option>Município Modelo</option>
+          <option>Cidade Alfa</option>
+          <option>Cidade Beta</option>
+        </select>
+      </div>
+      <div class="cards">
+        <article class="metric"><span>Orçamento analisado</span><strong>R$ 48,2 mi</strong><small>+8,4% no período</small></article>
+        <article class="metric"><span>Contratos analisados</span><strong>1.284</strong><small>dados de demonstração</small></article>
+        <article class="metric"><span>Alertas gerados</span><strong>17</strong><small>4 em revisão</small></article>
+        <article class="metric"><span>Transparência</span><strong>78/100</strong><small>índice demonstrativo</small></article>
+      </div>
+    </section>
+
+    <section id="painel" class="section dashboard">
+      <div class="section-heading">
+        <div><span class="eyebrow">PAINEL</span><h2>Como o orçamento está distribuído?</h2></div>
+        <label class="filter">Período
+          <select id="periodFilter">
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+          </select>
+        </label>
+      </div>
+      <div class="chart-grid">
+        <article class="panel chart-panel"><h3>Gastos por secretaria</h3><canvas id="budgetChart"></canvas></article>
+        <article class="panel chart-panel"><h3>Evolução mensal</h3><canvas id="monthlyChart"></canvas></article>
+      </div>
+    </section>
+
+    <section id="alertas" class="section">
+      <div class="section-heading"><div><span class="eyebrow">DETECÇÃO</span><h2>Possíveis pontos de atenção</h2></div></div>
+      <div class="alerts">
+        <article class="alert-card high"><div class="alert-icon">!</div><div><span class="tag">REVISAR</span><h3>Fornecedor concentrado</h3><p>O mesmo fornecedor aparece em vários contratos da mesma categoria.</p><button class="text-btn" data-alert="Concentração de fornecedor: este alerta não prova irregularidade. Ele indica apenas um padrão que merece conferência.">Entender alerta →</button></div></article>
+        <article class="alert-card medium"><div class="alert-icon">↗</div><div><span class="tag">ANÁLISE</span><h3>Valor acima da média</h3><p>Um contrato apresenta valor significativamente superior a contratos semelhantes.</p><button class="text-btn" data-alert="Valor acima da média é um sinal estatístico, não uma conclusão de fraude. É necessário comparar escopo, quantidade, local e condições.">Entender alerta →</button></div></article>
+        <article class="alert-card low"><div class="alert-icon">i</div><div><span class="tag">INFORMAÇÃO</span><h3>Dados incompletos</h3><p>Alguns campos importantes não estão disponíveis na fonte analisada.</p><button class="text-btn" data-alert="A ausência de dados também é relevante: o sistema pode registrar quais informações não foram encontradas e orientar o cidadão a pedir acesso.">Entender alerta →</button></div></article>
+      </div>
+    </section>
+
+    <section id="tradutor" class="section translator">
+      <div class="translator-copy"><span class="eyebrow">TRADUTOR DE BUROCRACIA</span><h2>Não entendeu o termo? Pergunte.</h2><p>Esta demonstração responde com uma pequena base local. Na evolução, ela poderá ser conectada a um modelo de IA com fontes e citações.</p></div>
+      <div class="chat panel">
+        <div id="chatMessages" class="chat-messages"><div class="message bot">Olá! Pergunte, por exemplo: <strong>“O que é empenho?”</strong></div></div>
+        <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Digite um termo público..." autocomplete="off"><button class="btn">Enviar</button></form>
+      </div>
+    </section>
+
+    <section id="denuncia" class="section">
+      <div class="section-heading"><div><span class="eyebrow">CIDADANIA</span><h2>Monte um relatório de indícios</h2></div></div>
+      <div class="report-grid">
+        <form id="reportForm" class="panel form">
+          <label>Seu nome (opcional)<input id="reportName" placeholder="Como deseja ser identificado?"></label>
+          <label>Município<input id="reportCity" value="Município Modelo"></label>
+          <label>Tipo de indício<select id="reportType"><option>Fornecedor concentrado</option><option>Valor acima da média</option><option>Dados ausentes</option><option>Outro</option></select></label>
+          <label>Descrição<textarea id="reportDescription" rows="5" placeholder="Descreva o que você encontrou e, se possível, informe a fonte oficial."></textarea></label>
+          <button class="btn" type="submit">Gerar relatório</button>
+          <p class="form-note">O relatório é informativo. Não afirma que houve fraude e deve ser conferido com documentos oficiais antes de qualquer denúncia.</p>
+        </form>
+        <div id="reportPreview" class="panel preview">
+          <span class="eyebrow">PRÉVIA</span>
+          <h3>Seu relatório aparecerá aqui</h3>
+          <p>Preencha o formulário para gerar uma versão estruturada para revisão.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section business">
+      <span class="eyebrow">VISÃO DE NEGÓCIO</span>
+      <h2>De projeto escolar a startup</h2>
+      <div class="business-grid">
+        <div><strong>Problema</strong><p>Dados públicos existem, mas são difíceis de localizar, cruzar e interpretar.</p></div>
+        <div><strong>Produto</strong><p>Uma camada de inteligência que organiza dados oficiais, explica termos e aponta padrões para investigação humana.</p></div>
+        <div><strong>Clientes</strong><p>Cidadãos, jornalistas, organizações da sociedade civil, pesquisadores e órgãos que precisem monitorar dados públicos.</p></div>
+        <div><strong>Receita futura</strong><p>Plano profissional para monitoramento, alertas e exportações; o acesso cidadão básico pode permanecer gratuito.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>DadoClaro</strong><span>Transparência que você entende.</span><span>Projeto demonstrativo educacional • 2026</span></footer>
+
+  <div id="modal" class="modal hidden"><div class="modal-box"><button id="closeModal" class="modal-close">×</button><h3 id="modalTitle">Alerta</h3><p id="modalText"></p></div></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
